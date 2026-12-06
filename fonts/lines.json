@@ -209,11 +209,11 @@
   },
   {
     "id": "b_uk_3",
-    "width": 303,
+    "width": 257,
     "height": 10,
     "font": "Regular",
     "size": 14,
-    "text": "CHIEF WARNS OF ‘CATASTROPHIC’ AI RISK."
+    "text": "WARNS OF ‘CATASTROPHIC’ AI RISK."
   },
   {
     "id": "ai_sign",
@@ -241,27 +241,27 @@
   },
   {
     "id": "b_pak_1",
-    "width": 264,
+    "width": 221,
     "height": 10,
     "font": "Regular",
     "size": 14,
-    "text": "PAKISTAN ENDS OPERATION AT REKO"
+    "text": "PAKISTAN ENDS OPERATION AT"
   },
   {
     "id": "b_pak_2",
-    "width": 285,
+    "width": 232,
     "height": 12,
     "font": "Regular",
     "size": 14,
-    "text": "DIQ COPPER-GOLD MINE — 8 HOSTAGES"
+    "text": "REKO DIQ COPPER-GOLD MINE —"
   },
   {
     "id": "b_pak_3",
-    "width": 134,
+    "width": 230,
     "height": 10,
     "font": "Regular",
     "size": 14,
-    "text": "CONFIRMED DEAD."
+    "text": "8 HOSTAGES CONFIRMED DEAD."
   },
   {
     "id": "mine_tag",
