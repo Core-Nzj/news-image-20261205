@@ -712,8 +712,144 @@ def draw_f1_art(
     canvas.stroke_rect(flag_x, flag_y, flag_w, flag_h, COLOR_BLACK, width=1.0)
 
 
+def draw_usa_art(
+    canvas: Canvas, atlas: TextAtlas, px: int, py: int, pw: int, art_h: int
+) -> None:
+    """Draw the USA execution panel artwork (scales of justice + red EXECUTED stamp)."""
+    cx = px + pw // 2
+
+    # 1. Red (#C8102E) stamp-style bordered box with "EXECUTED" at the top, clear of the 1 USA tag.
+    stamp_w, stamp_h = atlas.size("stamp")
+    pad_x = 16
+    pad_y = 9
+    box_w = stamp_w + pad_x * 2
+    box_h = stamp_h + pad_y * 2
+    box_x = cx - box_w // 2
+    box_y = py + 44
+    canvas.stroke_rect(box_x, box_y, box_w, box_h, COLOR_RED, width=3.0)
+    atlas.draw(canvas, "stamp", box_x + pad_x, box_y + pad_y, COLOR_RED)
+
+    # 2. Centered scales of justice (#111111): vertical pillar + base, top crossbar, 2 hanging triangular pans.
+    pillar_w = 8
+    pillar_top = py + 100
+    pillar_bottom = py + 240
+    canvas.fill_rect(cx - pillar_w // 2, pillar_top, pillar_w, pillar_bottom - pillar_top, COLOR_BLACK)
+
+    base_w = 88
+    base_h = 10
+    canvas.fill_rect(cx - base_w // 2, py + 236, base_w, base_h, COLOR_BLACK)
+
+    beam_w = 176
+    beam_h = 8
+    beam_y = py + 112
+    canvas.fill_rect(cx - beam_w // 2, beam_y, beam_w, beam_h, COLOR_BLACK)
+
+    pan_y = py + 186
+    pan_half_w = 34
+    pan_depth = 24
+    attach_y = beam_y + beam_h
+    for side in (-1, 1):
+        hx = cx + side * 84
+        # Thin suspension cords from beam end to pan corners
+        canvas.draw_line(hx, attach_y, hx - pan_half_w + 2, pan_y, COLOR_BLACK, width=2)
+        canvas.draw_line(hx, attach_y, hx + pan_half_w - 2, pan_y, COLOR_BLACK, width=2)
+        # Inverted triangular pan
+        canvas.fill_triangle(
+            float(hx - pan_half_w),
+            float(pan_y),
+            float(hx + pan_half_w),
+            float(pan_y),
+            float(hx),
+            float(pan_y + pan_depth),
+            COLOR_BLACK,
+        )
+
+
+def draw_uk_art(
+    canvas: Canvas, atlas: TextAtlas, px: int, py: int, pw: int, art_h: int
+) -> None:
+    """Draw the UK AI march panel artwork (3 protesters, poles, placards, AI sign)."""
+    art_bottom = py + art_h
+    cx = px + pw // 2
+
+    # Three protesters along the bottom edge with raised placards; center placard holds "AI".
+    # (center_x, body_w, body_h, head_r, sign_w, sign_h, sign_y, has_ai_text)
+    protesters = (
+        (px + 60, 52, 66, 14, 72, 44, py + 74, False),
+        (cx, 54, 72, 15, 80, 48, py + 54, True),
+        (px + 248, 52, 66, 14, 72, 44, py + 74, False),
+    )
+    pole_w = 5
+    for mx, body_w, body_h, head_r, sign_w, sign_h, sign_y, has_ai_text in protesters:
+        body_y = art_bottom - body_h
+        head_cy = body_y - head_r - 3
+
+        # Pole connecting placard bottom to protester's right shoulder (cleanly clear of head and outer edge)
+        pole_x = mx + head_r + 4
+        pole_top = sign_y + sign_h
+        canvas.fill_rect(pole_x, pole_top, pole_w, (body_y + 4) - pole_top, COLOR_DARK_GRAY)
+
+        # Human silhouette (#333333): circular head + rectangular body flush at art_bottom
+        canvas.fill_rect(mx - body_w // 2, body_y, body_w, body_h, COLOR_DARK_GRAY)
+        canvas.fill_circle(mx, head_cy, head_r, COLOR_DARK_GRAY)
+
+        # Placard: white rectangle with solid black border
+        sign_x = mx - sign_w // 2
+        canvas.fill_rect(sign_x, sign_y, sign_w, sign_h, COLOR_WHITE)
+        canvas.stroke_rect(sign_x, sign_y, sign_w, sign_h, COLOR_BLACK, width=2.0)
+
+        if has_ai_text:
+            ai_w, ai_h = atlas.size("ai_sign")
+            ai_x = sign_x + (sign_w - ai_w) // 2
+            ai_y = sign_y + (sign_h - ai_h) // 2
+            atlas.draw(canvas, "ai_sign", ai_x, ai_y, COLOR_BLACK)
+
+
+def draw_pakistan_art(
+    canvas: Canvas, atlas: TextAtlas, px: int, py: int, pw: int, art_h: int
+) -> None:
+    """Draw the Pakistan mine siege panel artwork (brown mountain, mine entrance, 8 KILLED tag)."""
+    art_bottom = py + art_h
+    cx = px + pw // 2
+
+    # 1. Large brown (#8A6A45) mountain triangle in the center back, flush with art_bottom.
+    canvas.fill_triangle(
+        float(px + 18),
+        float(art_bottom),
+        float(cx),
+        float(py + 48),
+        float(px + pw - 18),
+        float(art_bottom),
+        COLOR_BROWN,
+    )
+
+    # 2. Mine entrance at the foot of the mountain: solid black rectangle flush with art_bottom.
+    ent_w = 60
+    ent_h = 76
+    ent_x = cx - ent_w // 2
+    ent_y = art_bottom - ent_h
+    canvas.fill_rect(ent_x, ent_y, ent_w, ent_h, COLOR_BLACK)
+
+    # 3. Red (#C8102E) tag beside the mine entrance with white "8 KILLED" text.
+    tag_w, tag_h = atlas.size("mine_tag")
+    pad_x = 8
+    pad_y = 6
+    box_w = tag_w + pad_x * 2
+    box_h = tag_h + pad_y * 2
+    box_x = ent_x + ent_w + 14
+    box_y = py + 214
+    canvas.fill_rect(box_x, box_y, box_w, box_h, COLOR_RED)
+    atlas.draw(canvas, "mine_tag", box_x + pad_x, box_y + pad_y, COLOR_WHITE)
+
+
 def draw_panel_art(
-    canvas: Canvas, panel: dict[str, object], px: int, py: int, pw: int, art_h: int
+    canvas: Canvas,
+    atlas: TextAtlas,
+    panel: dict[str, object],
+    px: int,
+    py: int,
+    pw: int,
+    art_h: int,
 ) -> None:
     """Draw artwork clipped strictly to the panel's top-70% art area."""
     key = str(panel["key"])
@@ -723,11 +859,17 @@ def draw_panel_art(
             draw_ukraine_art(canvas, px, py, pw, art_h)
         elif key == "f1":
             draw_f1_art(canvas, px, py, pw, art_h)
+        elif key == "usa":
+            draw_usa_art(canvas, atlas, px, py, pw, art_h)
+        elif key == "uk":
+            draw_uk_art(canvas, atlas, px, py, pw, art_h)
+        elif key == "pakistan":
+            draw_pakistan_art(canvas, atlas, px, py, pw, art_h)
     finally:
         canvas.clear_clip()
 
 
-def draw_panel_frame(canvas: Canvas, panel: dict[str, object]) -> None:
+def draw_panel_frame(canvas: Canvas, atlas: TextAtlas, panel: dict[str, object]) -> None:
     px = int(panel["x"])
     py = int(panel["y"])
     pw = int(panel["w"])
@@ -738,7 +880,7 @@ def draw_panel_frame(canvas: Canvas, panel: dict[str, object]) -> None:
     # White panel base, top 70% art area fill, panel artwork, 1px black divider, 1.5px black border
     canvas.fill_rect(px, py, pw, ph, COLOR_WHITE)
     canvas.fill_rect(px, py, pw, art_h, art_bg)
-    draw_panel_art(canvas, panel, px, py, pw, art_h)
+    draw_panel_art(canvas, atlas, panel, px, py, pw, art_h)
     canvas.draw_line(px, py + art_h, px + pw - 1, py + art_h, COLOR_BLACK, width=1)
     canvas.stroke_rect(px, py, pw, ph, COLOR_BLACK, width=PANEL_BORDER)
 
@@ -805,7 +947,7 @@ def render_image(fonts_dir: str) -> bytes:
     # Drawing order: background -> header -> lead -> right -> bottom 3 -> footer -> text last
     draw_header_frame(canvas)
     for panel in PANELS:
-        draw_panel_frame(canvas, panel)
+        draw_panel_frame(canvas, atlas, panel)
     draw_footer_frame(canvas)
 
     # Text & tags pass
