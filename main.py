@@ -583,6 +583,150 @@ def draw_header_text(canvas: Canvas, atlas: TextAtlas) -> None:
     atlas.draw(canvas, "subtitle", title_x, subtitle_y, COLOR_BLACK)
 
 
+def draw_ukraine_art(
+    canvas: Canvas, px: int, py: int, pw: int, art_h: int
+) -> None:
+    """Draw the Ukraine panel artwork (night sky, city silhouette, moon/stars, missile trails)."""
+    art_bottom = py + art_h
+
+    # 1. Sky (#1B1E33) is already filled across the art area by draw_panel_frame.
+
+    # 2. City silhouette (#2E3352): varying-height rectangles flush along bottom edge.
+    buildings = (
+        (0, 44, 78),
+        (44, 34, 112),
+        (78, 42, 66),
+        (120, 48, 94),
+        (168, 30, 56),
+        (198, 44, 116),
+        (242, 38, 82),
+        (280, 50, 106),
+        (330, 32, 64),
+        (362, 46, 118),
+        (408, 36, 74),
+        (444, 42, 98),
+        (486, 36, 60),
+        (522, 38, 86),
+    )
+    for rx, bw, bh in buildings:
+        canvas.fill_rect(px + rx, art_bottom - bh, bw, bh, COLOR_UKR_CITY)
+
+    # 3. Moon (circle) and small cross stars (#FFC400) in upper-right, clear of top-left red tag.
+    canvas.fill_circle(px + 488, py + 60, 24, COLOR_YELLOW)
+    stars = (
+        (416, 40, 5),
+        (444, 106, 4),
+        (524, 114, 5),
+        (384, 80, 4),
+    )
+    for rx, ry, arm in stars:
+        sx = px + rx
+        sy = py + ry
+        canvas.fill_rect(sx - arm, sy - 1, arm * 2, 2, COLOR_YELLOW)
+        canvas.fill_rect(sx - 1, sy - arm, 2, arm * 2, COLOR_YELLOW)
+
+    # 4. Two slender red (#C8102E) triangles angling downward as missile trails toward the city.
+    trails = (
+        (px + 84, py + 70, px + 224, py + 196, 10.0),
+        (px + 188, py + 30, px + 368, py + 196, 11.0),
+    )
+    for tx, ty, hx, hy, half_base in trails:
+        dx = hx - tx
+        dy = hy - ty
+        length = math.hypot(dx, dy)
+        nx = -dy / length
+        ny = dx / length
+        bx0 = tx + nx * half_base
+        by0 = ty + ny * half_base
+        bx1 = tx - nx * half_base
+        by1 = ty - ny * half_base
+        canvas.fill_triangle(bx0, by0, bx1, by1, float(hx), float(hy), COLOR_RED)
+
+
+def draw_f1_art(
+    canvas: Canvas, px: int, py: int, pw: int, art_h: int
+) -> None:
+    """Draw the F1 panel artwork (sky, asphalt band, F1 car, checkered flag)."""
+    art_bottom = py + art_h
+    cx = px + pw // 2
+
+    # 1. Sky (#DCE8F8) is already filled across the art area by draw_panel_frame.
+
+    # 2. Asphalt band (#333333) along bottom edge (46px tall).
+    asphalt_h = 46
+    road_y = art_bottom - asphalt_h
+    canvas.fill_rect(px, road_y, pw, asphalt_h, COLOR_DARK_GRAY)
+
+    # 3. F1 car centered on top of the asphalt band (facing right).
+    # Rear wing (horizontal wing blade + rear pylon flush with chassis back)
+    canvas.fill_rect(px + 60, road_y - 72, 38, 11, COLOR_RED)
+    canvas.fill_rect(px + 68, road_y - 61, 10, 23, COLOR_RED)
+
+    # Slender red body rectangle + low airbox/engine cover + tapered nose
+    body_x = px + 68
+    body_y = road_y - 38
+    body_w = 196
+    body_h = 24
+    canvas.fill_rect(body_x, body_y, body_w, body_h, COLOR_RED)
+    canvas.fill_triangle(
+        float(px + 96),
+        float(body_y),
+        float(px + 178),
+        float(body_y - 20),
+        float(px + 198),
+        float(body_y),
+        COLOR_RED,
+    )
+    nose_x = body_x + body_w
+    nose_len = 66
+    nose_tip_h = 7
+    canvas.fill_rect(nose_x, body_y + body_h - nose_tip_h, nose_len, nose_tip_h, COLOR_RED)
+    canvas.fill_triangle(
+        float(nose_x),
+        float(body_y),
+        float(nose_x),
+        float(body_y + body_h - nose_tip_h),
+        float(nose_x + nose_len),
+        float(body_y + body_h - nose_tip_h),
+        COLOR_RED,
+    )
+
+    # Two black circular wheels resting flush on the asphalt band
+    wheel_r = 24
+    wheel_cy = road_y - wheel_r
+    canvas.fill_circle(px + 116, wheel_cy, wheel_r, COLOR_BLACK)
+    canvas.fill_circle(px + 272, wheel_cy, wheel_r, COLOR_BLACK)
+
+    # 4. Black-and-white checkered flag in the upper sky, clear of the top-left red tag.
+    cols = 10
+    rows = 4
+    cell = 18
+    flag_w = cols * cell
+    flag_h = rows * cell
+    flag_x = cx - flag_w // 2
+    flag_y = py + 58
+    for r in range(rows):
+        for c in range(cols):
+            color = COLOR_BLACK if (r + c) % 2 == 0 else COLOR_WHITE
+            canvas.fill_rect(flag_x + c * cell, flag_y + r * cell, cell, cell, color)
+    canvas.stroke_rect(flag_x, flag_y, flag_w, flag_h, COLOR_BLACK, width=1.0)
+
+
+def draw_panel_art(
+    canvas: Canvas, panel: dict[str, object], px: int, py: int, pw: int, art_h: int
+) -> None:
+    """Draw artwork clipped strictly to the panel's top-70% art area."""
+    key = str(panel["key"])
+    canvas.set_clip(px, py, pw, art_h)
+    try:
+        if key == "ukraine":
+            draw_ukraine_art(canvas, px, py, pw, art_h)
+        elif key == "f1":
+            draw_f1_art(canvas, px, py, pw, art_h)
+    finally:
+        canvas.clear_clip()
+
+
 def draw_panel_frame(canvas: Canvas, panel: dict[str, object]) -> None:
     px = int(panel["x"])
     py = int(panel["y"])
@@ -591,9 +735,10 @@ def draw_panel_frame(canvas: Canvas, panel: dict[str, object]) -> None:
     art_h = panel_art_height(panel)
     art_bg = panel["art_bg"]
 
-    # White panel base, top 70% art area fill, 1px black divider, 1.5px black border
+    # White panel base, top 70% art area fill, panel artwork, 1px black divider, 1.5px black border
     canvas.fill_rect(px, py, pw, ph, COLOR_WHITE)
     canvas.fill_rect(px, py, pw, art_h, art_bg)
+    draw_panel_art(canvas, panel, px, py, pw, art_h)
     canvas.draw_line(px, py + art_h, px + pw - 1, py + art_h, COLOR_BLACK, width=1)
     canvas.stroke_rect(px, py, pw, ph, COLOR_BLACK, width=PANEL_BORDER)
 
