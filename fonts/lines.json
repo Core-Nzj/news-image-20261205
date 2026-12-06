@@ -1,0 +1,282 @@
+[
+  {
+    "id": "title",
+    "width": 713,
+    "height": 40,
+    "font": "Bold",
+    "size": 52,
+    "text": "THE WORLD IN ONE DAY"
+  },
+  {
+    "id": "date",
+    "width": 164,
+    "height": 21,
+    "font": "Bold",
+    "size": 24,
+    "text": "DEC 5, 2026"
+  },
+  {
+    "id": "subtitle",
+    "width": 581,
+    "height": 16,
+    "font": "Bold",
+    "size": 18,
+    "text": "SATURDAY, 5 DECEMBER 2026 — FIVE STORIES, ONE DAY"
+  },
+  {
+    "id": "tag1",
+    "width": 47,
+    "height": 10,
+    "font": "Bold",
+    "size": 14,
+    "text": "1 USA"
+  },
+  {
+    "id": "tag2",
+    "width": 86,
+    "height": 10,
+    "font": "Bold",
+    "size": 14,
+    "text": "2 UKRAINE"
+  },
+  {
+    "id": "tag3",
+    "width": 35,
+    "height": 10,
+    "font": "Bold",
+    "size": 14,
+    "text": "3 F1"
+  },
+  {
+    "id": "tag4",
+    "width": 38,
+    "height": 10,
+    "font": "Bold",
+    "size": 14,
+    "text": "4 UK"
+  },
+  {
+    "id": "tag5",
+    "width": 95,
+    "height": 10,
+    "font": "Bold",
+    "size": 14,
+    "text": "5 PAKISTAN"
+  },
+  {
+    "id": "h_ukr_1",
+    "width": 523,
+    "height": 26,
+    "font": "Bold",
+    "size": 36,
+    "text": "UKRAINE HIT BY MASSIVE"
+  },
+  {
+    "id": "h_ukr_2",
+    "width": 194,
+    "height": 26,
+    "font": "Bold",
+    "size": 36,
+    "text": "BARRAGE"
+  },
+  {
+    "id": "b_ukr_1",
+    "width": 269,
+    "height": 12,
+    "font": "Regular",
+    "size": 16,
+    "text": "RUSSIA STRIKES KYIV AND CITIES"
+  },
+  {
+    "id": "b_ukr_2",
+    "width": 289,
+    "height": 12,
+    "font": "Regular",
+    "size": 16,
+    "text": "OVERNIGHT — AT LEAST 12 KILLED."
+  },
+  {
+    "id": "h_f1_1",
+    "width": 369,
+    "height": 26,
+    "font": "Bold",
+    "size": 28,
+    "text": "HADJAR TAKES MAIDEN"
+  },
+  {
+    "id": "h_f1_2",
+    "width": 310,
+    "height": 20,
+    "font": "Bold",
+    "size": 28,
+    "text": "POLE IN ABU DHABI"
+  },
+  {
+    "id": "b_f1_1",
+    "width": 277,
+    "height": 15,
+    "font": "Regular",
+    "size": 16,
+    "text": "ISACK HADJAR STUNS QUALIFYING"
+  },
+  {
+    "id": "b_f1_2",
+    "width": 201,
+    "height": 12,
+    "font": "Regular",
+    "size": 16,
+    "text": "WITH HIS FIRST F1 POLE."
+  },
+  {
+    "id": "h_usa_1",
+    "width": 261,
+    "height": 15,
+    "font": "Bold",
+    "size": 20,
+    "text": "US ARMY EXECUTES BY"
+  },
+  {
+    "id": "h_usa_2",
+    "width": 162,
+    "height": 18,
+    "font": "Bold",
+    "size": 20,
+    "text": "FIRING SQUAD"
+  },
+  {
+    "id": "b_usa_1",
+    "width": 254,
+    "height": 10,
+    "font": "Regular",
+    "size": 14,
+    "text": "FORT HOOD GUNMAN NIDAL HASAN"
+  },
+  {
+    "id": "b_usa_2",
+    "width": 232,
+    "height": 10,
+    "font": "Regular",
+    "size": 14,
+    "text": "EXECUTED — FIRST US MILITARY"
+  },
+  {
+    "id": "b_usa_3",
+    "width": 172,
+    "height": 10,
+    "font": "Regular",
+    "size": 14,
+    "text": "EXECUTION SINCE 1961."
+  },
+  {
+    "id": "stamp",
+    "width": 119,
+    "height": 15,
+    "font": "Bold",
+    "size": 20,
+    "text": "EXECUTED"
+  },
+  {
+    "id": "h_uk_1",
+    "width": 215,
+    "height": 15,
+    "font": "Bold",
+    "size": 20,
+    "text": "LONDON MARCHES"
+  },
+  {
+    "id": "h_uk_2",
+    "width": 127,
+    "height": 15,
+    "font": "Bold",
+    "size": 20,
+    "text": "AGAINST AI"
+  },
+  {
+    "id": "b_uk_1",
+    "width": 277,
+    "height": 10,
+    "font": "Regular",
+    "size": 14,
+    "text": "PROTESTERS DEMAND AI RULES AND A"
+  },
+  {
+    "id": "b_uk_2",
+    "width": 269,
+    "height": 10,
+    "font": "Regular",
+    "size": 14,
+    "text": "PAUSE ON NEW DATA CENTRES — MI6"
+  },
+  {
+    "id": "b_uk_3",
+    "width": 303,
+    "height": 10,
+    "font": "Regular",
+    "size": 14,
+    "text": "CHIEF WARNS OF ‘CATASTROPHIC’ AI RISK."
+  },
+  {
+    "id": "ai_sign",
+    "width": 28,
+    "height": 18,
+    "font": "Bold",
+    "size": 24,
+    "text": "AI"
+  },
+  {
+    "id": "h_pak_1",
+    "width": 207,
+    "height": 18,
+    "font": "Bold",
+    "size": 20,
+    "text": "MINE SIEGE ENDS,"
+  },
+  {
+    "id": "h_pak_2",
+    "width": 101,
+    "height": 15,
+    "font": "Bold",
+    "size": 20,
+    "text": "8 KILLED"
+  },
+  {
+    "id": "b_pak_1",
+    "width": 264,
+    "height": 10,
+    "font": "Regular",
+    "size": 14,
+    "text": "PAKISTAN ENDS OPERATION AT REKO"
+  },
+  {
+    "id": "b_pak_2",
+    "width": 285,
+    "height": 12,
+    "font": "Regular",
+    "size": 14,
+    "text": "DIQ COPPER-GOLD MINE — 8 HOSTAGES"
+  },
+  {
+    "id": "b_pak_3",
+    "width": 134,
+    "height": 10,
+    "font": "Regular",
+    "size": 14,
+    "text": "CONFIRMED DEAD."
+  },
+  {
+    "id": "mine_tag",
+    "width": 71,
+    "height": 10,
+    "font": "Bold",
+    "size": 14,
+    "text": "8 KILLED"
+  },
+  {
+    "id": "footer",
+    "width": 436,
+    "height": 11,
+    "font": "Regular",
+    "size": 12,
+    "text": "SOURCES: THE GUARDIAN, AL JAZEERA, REUTERS — 5 DECEMBER 2026"
+  }
+]
